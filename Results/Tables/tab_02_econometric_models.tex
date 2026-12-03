@@ -1,0 +1,33 @@
+\begin{table}[htpb]
+\centering
+\caption{Regression models of flagged food outlet density, relative outlet share, walking detours, and crossing detections (250\,m grid).}
+\label{tab:econometric_models}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+ & Model 1 & Model 2 & Model 3 & Model 4 & Model 5 \\
+Explanatory Variables & Flagged Outlet & Log Outlet & Relative Outlet & Walking Detour & Crossing \\
+ & Presence & Density & Share & Ratio & Detection \\
+ & $\Pr(Y_i>0)$ & $\ln(Y_i)$ & $R_i$ & $D_i$ & $\Pr(F_i>0)$ \\
+ & (All routed) & ($Y_i>0$ only) & ($T_i>0$ only) & (All routed) & (Photographed) \\
+\midrule
+Log walking distance (centered) & $-0.090$*** (0.009) & $-0.024$ (0.017) & $+0.009$ (0.007) & $-0.135$*** (0.018) & $-0.034$*** (0.008) \\
+Arterial street share (centered) & $+0.448$*** (0.046) & $+1.082$*** (0.088) & $+0.040$* (0.019) & $-0.130$ (0.078) & $+0.497$*** (0.043) \\
+Log distance $\times$ arterial share & $+0.030$ (0.043) & $+0.449$*** (0.105) & $+0.005$ (0.026) & $+0.103$* (0.052) & $-0.119$** (0.042) \\
+\textit{Kampung} alley share (\textit{gang}) & $+0.145$*** (0.027) & $-0.061$ (0.052) & $+0.125$*** (0.017) & $-0.104$* (0.045) & $-0.065$** (0.024) \\
+Log population density & $+0.148$*** (0.012) & $-0.038$ (0.022) & $+0.037$*** (0.005) & $-0.044$* (0.019) & $+0.018$ (0.010) \\
+Mapillary coverage share & -- & -- & -- & -- & $+0.110$*** (0.024) \\
+Intercept & $-0.906$*** (0.121) & $-1.660$*** (0.214) & $-0.105$* (0.050) & $+2.042$*** (0.180) & $-0.011$ (0.099) \\
+\midrule
+Municipality (\textit{kota}) fixed effects & Yes & Yes & Yes & Yes & Yes \\
+Ward (\textit{kelurahan}) clusters & 262 & 262 & 262 & 262 & 262 \\
+Grid cell observations ($n$) & 9,625 & 5,001 & 7,486 & 9,625 & 8,256 \\
+$R^2$ & 0.192 & 0.112 & 0.026 & 0.025 & 0.109 \\
+Adjusted $R^2$ & 0.191 & 0.110 & 0.024 & 0.024 & 0.108 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Note: Models 1 and 2 form a two-part hurdle model of flagged outlet presence and conditional density. Log walking distance and arterial share} \\
+\multicolumn{6}{l}{\footnotesize are mean-centered within the routed sample (Models 1--4) or photographed sample (Model 5). All models require a defined detour ratio and} \\
+\multicolumn{6}{l}{\footnotesize complete covariates. Standard errors clustered by ward are in parentheses. * $p<0.05$, ** $p<0.01$, *** $p<0.001$.} \\
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[htpb]
+\centering
+\caption{Sensitivity of transit walking access and flagged outlet presence across 100\,m, 250\,m, and 500\,m spatial grids (MAUP check).}
+\label{tab:maup_diagnostics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Grid & Eligible & Median & Detour & Population Within & Population Within & Cells Without \\
+Resolution & Street Cells & Detour & Ratio & 800\,m Straight & 800\,m Walk & Flagged Outlets \\
+ & ($n$) & Ratio & IQR & Line (\%) & (\%) & (\%) \\
+\midrule
+100\,m & 56,251 & 1.45 & 0.38 & 51.8 & 27.8 & 83.9 \\
+250\,m & 9,852 & 1.46 & 0.39 & 51.4 & 28.1 & 47.8 \\
+500\,m & 2,530 & 1.45 & 0.40 & 51.1 & 29.0 & 17.2 \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize Note: Population shares use two-stage dasymetric estimates (Eq.~\eqref{eq:dasymetric}) over all eligible street cells at each grid size.} \\
+\end{tabular}
+\end{adjustbox}
+\end{table}

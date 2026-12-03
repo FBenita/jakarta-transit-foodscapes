@@ -1,0 +1,434 @@
+\documentclass[hidelinks,article]{elsarticle}
+\usepackage{anysize}
+\marginsize{2.5cm}{2.5cm}{2.5cm}{2.5cm}
+\journal{Journal of Transport Geography}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, backgrounds, patterns}
+\usepackage[hidelinks=true]{hyperref}
+\biboptions{authoryear}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Street morphology, digital foodscapes, and pedestrian access to transit in Jakarta}
+
+\author[itesm]{Francisco Benita\corref{cor1}}
+\ead{francisco\_benita@tec.mx}
+
+\author[aiv]{Rafael Mart\'inez}
+\ead{jrm@u.nus.edu}
+
+\address[itesm]{School of Engineering and Sciences, Tecnologico de Monterrey, Mexico}
+\address[aiv]{Asian Vision Institute, Phnom Penh, Cambodia}
+
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+A transit stop may appear close on a map yet remain difficult to reach on foot, and the streets connecting it to surrounding neighborhoods also shape the food options available along the way. We examine these relationships across mainland Jakarta by combining pedestrian street networks from OpenStreetMap, street-level crossing and signal detections from Mapillary, and digitally indexed food outlets from Overture Maps. A citywide grid analysis and a comparison of three transit corridors reveal a clear contrast across street types: wide arterial roads have more indexed calorie-dense retail outlets (combining quick-service chains, convenience stores, and street-food vendors) per 100\,m of street, whereas those outlet types make up a larger share of the local food mix inside dense residential alleys. Furthermore, circuitous street layouts mean that while roughly half of Jakarta's residents live within 800\,m of a transit stop in a straight line, fewer than three in ten can actually walk there within 800\,m, and detected pedestrian crossings vary widely across corridors even at similar walking distances. By evaluating street connectivity, crossing infrastructure, and food retail together, this study shows how urban street form shapes both pedestrian access to transit and everyday food environments.
+\end{abstract}
+
+\begin{keyword}
+Pedestrian accessibility \sep Street morphology \sep Transit catchments \sep Digital foodscapes \sep Mapillary \sep Jakarta
+\end{keyword}
+
+\end{frontmatter}
+
+%-------------------------
+\section{Introduction}\label{sec:intro}
+
+Transit accessibility is often judged by counting how many residents live within a fixed radius of a station, yet simple circles on a map routinely overstate real service coverage where street connections are winding or blocked by physical barriers \citep{GutierrezGarcia2008}. For someone traveling on foot, practical access depends on how local streets link to the wider road network and whether safe crossings exist across busy thoroughfares. Jakarta illustrates this tension clearly: wide formal boulevards and rail corridors sit directly beside densely settled \textit{kampung} neighborhoods, where narrow lanes knit together internal blocks but join surrounding roads at only a few entry points. As \citet{Hidayati2020} show in a Jakarta settlement, those limited connection points heavily shape everyday pedestrian reach, while \citet{Martinez2020} situate these contrasting street fabrics within the city's broader urban development. Comparative work across Southeast Asian cities further demonstrates that walkability indicators respond differently to changes in spatial scale \citep{Benita2026Scale}. Even when a walking route looks short on a street graph, pedestrians may still confront major roads with few safe places to cross, underscoring the value of pairing network routing with street-level imagery \citep{Biljecki2021,Koo2022}.
+
+The same gap between simple proximity and lived street geometry shapes urban food environments. In a close precedent for this study, \citet{Rocha2026} map food retail around public transport stops in Belo Horizonte (Brazil) using circular buffers. While a circular buffer identifies which shops lie nearby, outlets lining a busy commercial boulevard and outlets tucked inside residential alleys can fall within the same radius while occupying very different positions along an actual walking route. Evaluating these environments also requires separating sheer commercial volume from local retail balance. Food swamp research focuses on places where energy-dense food options overwhelm healthier alternatives \citep{Rose2009,CookseyStowers2017}, and broader reviews confirm that conclusions about food access shift depending on how exposure is defined and observed \citep{Caspi2012}. Together, these literatures leave open an important empirical question: at comparable walking distances from transit, do the street types that pack in the most calorie-dense outlets also exhibit the most unbalanced local food mix?
+
+We investigate these questions across mainland DKI Jakarta using a shared spatial grid, paired with a closer comparison of three contrasting transit corridors: Menteng--Cikini, Tebet--Pasar Minggu, and Manggarai--Sudirman. Our first research question (RQ1) examines how both the street-length density and the local retail share of indexed convenience, quick-service chain, and street-food outlets (used here as a retail-format proxy for calorie-dense food environments) differ between arterial commercial roads and dense residential alleys at similar walking distances from transit. Our second research question (RQ2) asks how much Jakarta's street layout forces pedestrians to detour beyond straight-line distances, how consistently network-based 800\,m transit reachability (e.g., 10-minute walk) holds across spatial grid sizes, and how detected crosswalks and pedestrian signals vary across corridors within the same walking-distance bands. By placing street connectivity, crossing infrastructure, and indexed food retail on the same spatial frame, the study clarifies where planning conclusions hinge on the metric chosen, mapping the potential spatial exposure built into Jakarta's transit surroundings.
+
+%--------------------
+
+
+\section{Literature review}\label{sec:lit}
+
+\subsection{Street morphology, pedestrian circuity, and street-level observation}
+
+The spatial evolution of metropolitan Jakarta explains why local station access cannot be read from regional transit maps alone. Privately built peripheral towns and industrial estates \citep{Firman2017}, reinforced by decades of highway-led expansion \citep{Pratama2022}, have produced a sprawling metropolitan region whose daily travel connections extend well beyond the mainland DKI Jakarta boundary. Inside the urban core, however, everyday walking access hinges on fine-grained street geometry. As \citet{Hidayati2020} show in a Jakarta \textit{kampung}, the limited points where internal residential alleys connect to surrounding arterial roads strongly shape whether local streets function as usable pedestrian links.
+
+Transport geography research shows that local block layouts govern not only how close residents live to transit, but how directly they can reach a stop. Work by \citet{GiacominLevinson2015} illustrates that road-network circuity shifts systematically with trip distance, while \citet{Boeing2019Circuity} shows that walking and driving networks within the same city often differ markedly in route directness. Assessing these patterns on gridded spatial units introduces a further methodological concern. As \citet{Fotheringham1991} established on the modifiable areal unit problem (MAUP), analytical conclusions can vary with the resolution and boundaries of the spatial units chosen. Recent multiresolution research across Southeast Asian cities confirms that walkability indicators respond unevenly to changes in grid scale \citep{Benita2026Scale}. Testing accessibility and retail measures across multiple grid sizes in Jakarta is therefore necessary to separate persistent, scale-invariant walking barriers from purely mechanical shifts in how often smaller cells contain no indexed outlets.
+
+Even an accurate pedestrian street graph captures only where a walking route is theoretically possible, leaving out the street-level features that determine whether pedestrians can safely cross busy roads. Street-view imagery helps bridge this gap by enabling automated, eye-level audits of the walking environment \citep{Biljecki2021}. Recent computer-vision studies show that image classifiers can reliably distinguish marked crosswalks and pedestrian signals from general roadside clutter \citep{Adams2022} and map sidewalk continuity at the neighborhood scale \citep{Hamim2023}. Keeping these eye-level observations separate from two-dimensional network geometry is essential because \citet{Koo2022} show that neighborhood street connectivity and street-level infrastructure relate differently to walking behavior. At the same time, crowdsourced imagery platforms reflect where volunteers happen to collect photographs. Both \citet{Juhasz2016} and \citet{Quinn2019} document that crowdsourced coverage clusters heavily along formal thoroughfares while leaving narrower or informal streets unevenly photographed. Comparing pedestrian crossings across street types therefore requires isolating dedicated crossing features, tracking which streets are photographed, and checking whether disparities persist in better-covered cells.
+
+\subsection{Food environments in transit catchments}
+
+Alongside uneven pedestrian access, the rapid expansion of processed-food markets across Asia has transformed urban retail landscapes, placing formal fast-food chains and convenience stores alongside informal street vending \citep{Baker2014}. Longitudinal evidence from Indonesia shows that dietary change unfolds alongside enduring traditional food practices \citep{Colozza2019}, meaning that digital place inventories capture a mixed set of businesses that differ both in what they sell and in how readily they appear online. To interpret such environments,  food swamp studies by \citet{Rose2009} and \citet{CookseyStowers2017} make the case for measuring the relative share of energy-dense outlets within the local retail mix rather than relying on raw counts alone. Bringing this perspective to public transport settings, \citet{Rocha2026} map food retail around transit stops in Belo Horizonte, showing how station areas concentrate commercial food offerings. Read together, these studies highlight an empirical tension in Southeast Asian cities, where retail-format proxies for calorie-dense food environments span formal quick-service chains, convenience stores, and informal street-food stalls with varied menus: a commercial arterial can pack in many such outlets while still offering a diverse restaurant mix, whereas a dense residential alley with fewer shops overall can exhibit a far more skewed local retail balance.
+
+The broader health-geography literature also sets clear boundaries on what spatial counts can establish. Systematic reviews show that conclusions about food access depend strongly on how exposure is measured \citep{Caspi2012}, and research on urban poverty underscores that economic constraints such as affordability rarely appear in storefront inventories \citep{VilarCompte2021}. Causal evaluations similarly distinguish neighborhood retail availability from the specific products and prices people face inside stores \citep{Atanasova2022impact}, while activity-space research demonstrates that realized dietary exposure depends on the actual routes travelers follow and the time they spend in different places \citep{Zenk2011,Poom2021}. A grid-level study of transit catchments addresses an essential earlier link in this chain that remains underexamined in rapidly motorizing megacities. Existing work has analyzed pedestrian network circuity, street-view crossing infrastructure, and transit-area food environments largely in separate silos, often relying on circular station buffers or a single retail metric. By placing walking detours, filtered crossing detections, outlet density, and relative retail composition on the same multi-scale spatial grid, this study tests how street morphology jointly structures pedestrian access to transit and potential food exposure across Jakarta.
+
+%--------------------
+\section{Methodology}\label{sec:methods}
+
+\subsection{Spatial framework, population, and walking routes}\label{sec:grid}
+
+To evaluate street networks, residential populations, pedestrian crossings, and food outlets on a single comparable frame, we divide mainland DKI Jakarta into a regular grid of $250\,\text{m} \times 250\,\text{m}$ square cells, projected in UTM zone 48S so that all lengths and areas are measured in meters. To avoid distorting density metrics with water bodies or unpopulated industrial tracts, we retain only populated cells with at least half of their area on land and at least one mapped OpenStreetMap street segment. We apply these same criteria to parallel 100\,m and 500\,m grids to test whether our findings are sensitive to spatial resolution under the MAUP. Building on the multiresolution OpenStreetMap routing approach of \citet{Benita2026Scale}, which uses hexagonal grids and network isochrones to assess general walkability, this study uses square grids and shortest walking distances to transit nodes and introduces an Overture Maps 2026 food-retail classification, a filtered Mapillary crossing inventory, two-part hurdle and retail-composition models with ward-clustered standard errors, and a comparison of three transit corridors. Figure~\ref{fig:schematic} summarizes how these spatial layers combine at the cell level.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[
+  font=\sffamily,
+  scale=1.0,
+  >=stealth
+]
+
+% =========================================================================
+% PANEL (A): 250m x 250m Spatial Grid Cell & Centroid Routing
+% =========================================================================
+\node[anchor=south west, font=\small] at (-0.4, 6.7) {(a) Walking routes to transit};
+
+\draw[thick, dashed, black!35, fill=black!2] (-0.4, -1.3) rectangle (6.6, 6.4);
+\node[anchor=south east, font=\scriptsize, text=black!50] at (6.5, -1.25) {Surrounding Corridor Context};
+
+\draw[fill=black!16, draw=none] (0.55, -1.3) rectangle (1.85, 6.4);
+\draw[dashed, thick, black!45] (1.20, -1.3) -- (1.20, 6.4);
+\node[rotate=90, text=black!75, font=\scriptsize] at (0.35, 3.2) {Arterial Commercial Corridor ($A_i$)};
+
+\draw[very thick, draw=black] (0.5, 0.8) rectangle (5.9, 6.2);
+\node[anchor=north west, font=\scriptsize, fill=white, inner sep=1.5pt] at (0.6, 6.1) {250\,m $\times$ 250\,m grid cell $i$};
+
+\draw[thin, dashed, black!25] (0.5, 3.5) -- (5.9, 3.5);
+\draw[thin, dashed, black!25] (3.2, 0.8) -- (3.2, 6.2);
+
+\draw[fill=black!7, draw=black!25] (1.85, 4.45) -- (3.40, 4.45) -- (3.40, 3.30) -- (3.00, 3.30) -- (3.00, 4.10) -- (1.85, 4.10) -- cycle;
+\draw[fill=black!7, draw=black!25] (3.40, 3.65) -- (5.55, 3.65) -- (5.55, 1.40) -- (5.20, 1.40) -- (5.20, 3.30) -- (3.40, 3.30) -- cycle;
+\node[text=black!70, font=\scriptsize] at (4.55, 4.64) {\textit{Kampung} alley ($G_i$)};
+\node[text=black!65, font=\scriptsize] at (4.15, 1.85) {Impermeable Block};
+
+\node[draw=black, fill=white, circle, inner sep=2.4pt, very thick] (centroid) at (3.2, 3.5) {};
+\node[anchor=south west, font=\scriptsize, fill=white, inner sep=1pt] at (3.32, 3.55) {Cell centroid};
+
+\node[draw=black, fill=yellow!85, regular polygon, regular polygon sides=3, inner sep=2.5pt, thick] (hub) at (1.20, -0.55) {};
+\node[anchor=west, font=\scriptsize] at (1.50, -0.55) {Transit node};
+
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.8pt, thick] at (1.05, 1.8) {};
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.8pt, thick] at (1.55, 2.7) {};
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.8pt, thick] at (1.00, 3.8) {};
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.8pt, thick] at (1.50, 5.1) {};
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.8pt, thick] at (2.55, 4.28) {};
+
+\node[draw=black, fill=teal!55, rectangle, inner sep=2.2pt, thick] at (1.55, 1.3) {};
+\node[draw=black, fill=teal!55, rectangle, inner sep=2.2pt, thick] at (0.95, 4.7) {};
+
+\node[diamond, draw=black, fill=purple!75, inner sep=1.6pt] at (0.65, 3.1) {};
+\node[diamond, draw=black, fill=purple!75, inner sep=1.6pt] at (1.80, 2.2) {};
+\node[diamond, draw=black, fill=purple!75, inner sep=1.6pt] at (1.20, 0.2) {};
+\node[diamond, draw=black, fill=purple!75, inner sep=1.6pt] at (0.65, 1.5) {};
+
+\coordinate (snap) at (3.2, 4.28);
+\draw[densely dashed, black!55] (centroid) -- (snap);
+\draw[very thick, dotted, red!80!black] (snap) -- (1.20, 4.28) -- (hub);
+\fill[red!80!black] (snap) circle (1.6pt);
+\node[font=\scriptsize, text=red!80!black, fill=white, inner sep=1pt] at (2.50, 4.58) {$d_{N,i}$};
+
+\draw[thick, blue!75!black, <->] (centroid) -- (hub);
+\node[font=\scriptsize, text=blue!75!black, rotate=63, fill=white, inner sep=1pt] at (2.48, 1.45) {Euclidean ($d_{E,i}$)};
+
+% =========================================================================
+% PANEL (B): Dasymetric Population Disaggregation Pipeline
+% =========================================================================
+\node[anchor=south west, font=\small] at (8.0, 6.7) {\qquad (b) Dasymetric population allocation};
+\draw[thick, fill=white] (8.0, 3.35) rectangle (20.5, 6.4);
+
+\draw[thick, fill=black!5] (8.3, 4.15) -- (9.9, 4.35) -- (10.2, 5.85) -- (8.7, 6.05) -- (8.0, 5.10) -- cycle;
+\node[font=\scriptsize, align=center] at (9.1, 5.15) {\textit{Kelurahan} $k$\\BPS count $B_k$};
+\node[font=\scriptsize, text=black!80, align=center] at (9.1, 3.80) {1. BPS totals\\(2019)};
+
+\draw[very thick, ->, black!70] (10.3, 5.10) -- (10.9, 5.10);
+
+\begin{scope}[shift={(11.1, 4.25)}]
+  \fill[orange!15] (0,0) rectangle (0.6,0.6);
+  \fill[orange!45] (0.6,0) rectangle (1.2,0.6);
+  \fill[orange!75] (1.2,0) rectangle (1.8,0.6);
+  \fill[orange!30] (0,0.6) rectangle (0.6,1.2);
+  \fill[orange!85] (0.6,0.6) rectangle (1.2,1.2);
+  \fill[orange!60] (1.2,0.6) rectangle (1.8,1.2);
+  \fill[orange!20] (0,1.2) rectangle (0.6,1.8);
+  \fill[orange!50] (0.6,1.2) rectangle (1.2,1.8);
+  \fill[orange!90] (1.2,1.2) rectangle (1.8,1.8);
+  \draw[step=0.6cm, thin, black!60] (0,0) grid (1.8,1.8);
+\end{scope}
+\node[font=\scriptsize, text=black!80, align=center] at (12.0, 3.80) {2. WorldPop 2025\\weights $W_p$};
+
+\draw[very thick, ->, black!70] (13.1, 5.10) -- (13.7, 5.10);
+
+\draw[very thick, fill=orange!25] (13.9, 4.30) rectangle (15.6, 5.95);
+\node[font=\scriptsize, align=center] at (14.75, 5.55) {Cell $i$\\ Boundary};
+\node[font=\scriptsize, align=center] at (14.75, 4.65) {$P_i = \frac{\mathrm{Pop}_i}{\ell_i A_{\mathrm{cell}}}$};
+\node[font=\scriptsize, text=black!80, align=center] at (14.75, 3.80) {3. Cell allocation\\(250\,m grid)};
+
+\node[anchor=west, font=\scriptsize, align=left, text width=3.2cm] at (16.5, 5.10) {
+  Allocate each ward total to pixels by weight, then to grid cells by overlap.
+};
+
+% =========================================================================
+% PANEL (C): Spatial Legend & Constructed Cell-Level Indicators
+% =========================================================================
+\node[anchor=south west, font=\small] at (8.0, 2.75) {\qquad (c) Mapped features and cell-level measures};
+\draw[thick, fill=white] (8.0, -1.3) rectangle (20.5, 2.65);
+
+\node[anchor=north west, font=\footnotesize] at (8.2, 2.45) {Spatial Legend};
+
+\node[draw=black, fill=white, circle, inner sep=2.2pt, very thick] at (8.45, 1.90) {};
+\node[anchor=west, font=\scriptsize] at (8.75, 1.90) {Cell centroid (origin $i$)};
+
+\node[draw=black, fill=yellow!85, regular polygon, regular polygon sides=3, inner sep=2pt, thick] at (8.45, 1.35) {};
+\node[anchor=west, font=\scriptsize] at (8.75, 1.35) {Indexed transit node};
+
+\node[star, star points=5, star point ratio=2.2, draw=black, fill=orange!85, inner sep=1.6pt, thick] at (8.45, 0.80) {};
+\node[anchor=west, font=\scriptsize] at (8.75, 0.80) {Indexed calorie-dense outlet (counted in $M_i$)};
+
+\node[draw=black, fill=teal!55, rectangle, inner sep=2.0pt, thick] at (8.45, 0.25) {};
+\node[anchor=west, font=\scriptsize] at (8.75, 0.25) {Other indexed food outlet (counted in $T_i-M_i$)};
+
+\node[diamond, draw=black, fill=purple!75, inner sep=1.5pt] at (8.45, -0.30) {};
+\node[anchor=west, font=\scriptsize] at (8.75, -0.30) {Detected crossing, sign, or signal (counted in $F_i$)};
+
+\draw[very thick, dotted, red!80!black] (8.25, -0.85) -- (8.65, -0.85);
+\node[anchor=west, font=\scriptsize] at (8.75, -0.85) {Shortest network path ($d_{N,i}$)};
+
+\draw[thin, black!25] (16.0, -1.1) -- (16.0, 2.45);
+
+\node[anchor=north west, font=\footnotesize] at (16.3, 2.45) {Cell $i$ metrics};
+\node[anchor=north west, font=\scriptsize, align=left] at (16.30, 1.92)
+  {Detour ratio\\$D_i = d_{N,i} / d_{E,i}$};
+\node[anchor=north west, font=\scriptsize, align=left] at (16.30, 1.19)
+  {Detected crossing or signal\\$I(F_i>0)\in\{0,1\}$};
+\node[anchor=north west, font=\scriptsize, align=left] at (16.30, 0.46)
+  {Outlet density\\$Y_i = 100M_i/L_i$};
+\node[anchor=north west, font=\scriptsize, align=left] at (16.30, -0.27)
+  {Relative outlet share\\$R_i = M_i/T_i$ if $T_i>0$};
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Spatial inputs and construction of cell-level measures. In (a), the solid blue line gives the straight-line distance and the dotted red line gives the walking path from the snapped network origin. The two measures can select different transit nodes. In (b), WorldPop weights allocate ward population counts to pixels and pixel overlaps allocate those counts to grid cells. In (c), the legend connects the mapped features to the detour, crossing, and food indicators used in the analysis.}
+\label{fig:schematic}
+\end{figure}
+
+Because official census figures are reported only at the administrative ward (\textit{kelurahan}) level, we estimate cell-level populations using a two-stage dasymetric allocation (Figure~\ref{fig:schematic}(b)). First, satellite-derived WorldPop 2025 pixel weights ($W_p$) distribute each ward's official 2019 BPS-Statistics Indonesia population total ($B_k$) proportionally across pixels inside that ward. Second, those weighted pixel counts are summed into each grid cell $i$ according to the fraction of pixel $p$ overlapping the cell ($\omega_{pi}$):
+\begin{equation}
+\label{eq:dasymetric}
+\mathrm{Pop}_i = \sum_p \omega_{pi} B_{k(p)}
+\frac{W_p}{\sum_{q\,:\,k(q)=k(p)} W_q},
+\qquad
+P_i = \frac{\mathrm{Pop}_i}{\ell_i A_{\mathrm{cell}}}.
+\end{equation}
+Dividing the resulting resident count ($\mathrm{Pop}_i$) by the cell's effective land area, given by the land fraction $\ell_i$ times total cell area $A_{\mathrm{cell}}$ in square kilometers, yields land-normalized population density ($P_i$). Because this allocation relies solely on census counts and satellite weights rather than road types, $P_i$ serves as a demographic control alongside street morphology variables, while $\mathrm{Pop}_i$ weights our citywide transit reachability estimates.
+
+The OpenStreetMap pedestrian graph supplies both our street morphology measures and our walking routes. Within each cell containing total street length $L_i$ (in meters), we measure the arterial share ($A_i$) as the fraction of street length along primary, secondary, and trunk roads, and the alley share ($G_i$) as the fraction along narrow residential lanes (\textit{gang}). While these continuous shares enter our statistical models directly, our descriptive tables group cells into three straightforward street types: arterial commercial cores ($A_i\ge 0.25$), dense \textit{kampung} alleys ($A_i < 0.25$ and $G_i\ge 0.50$), and mixed residential streets (all remaining cells). To measure pedestrian access to transit (Figure~\ref{fig:schematic}(a)), we route from each cell's geometric center to an inventory of indexed commuter rail (KRL), mass rapid transit (MRT), light rail transit (LRT), bus rapid transit (BRT), and other TransJakarta stops. Comparing the shortest walking path along the street network ($d_{N,i}$, routed after snapping the centroid to the nearest street node) against the straight-line Euclidean distance ($d_{E,i}$) yields the walking detour ratio:
+\begin{equation}
+\label{eq:detour}
+D_i = \frac{d_{N,i}}{d_{E,i}}.
+\end{equation}
+Because the nearest transit stop by straight line is not always the closest stop on foot, $d_{E,i}$ and $d_{N,i}$ can select different nodes. To measure population reachability at an 800\,m threshold (roughly a 10-minute walk), we sum $\mathrm{Pop}_i$ across all cells within 800\,m under each distance measure and divide by the total population of eligible street cells, keeping cells without a valid network route in the denominator so disconnected neighborhoods are not overlooked. In our descriptive tables, we group walking distances into four bands separated at 400, 800, and 1,500\,m, corresponding roughly to 5, 10, and 18--20 minutes of walking time, so that street types and corridors can be compared at similar walking distances from transit.
+
+\subsection{Food outlets and crossing features}\label{sec:indicators}
+
+To map the digitally visible food environment, we extract food and beverage establishments from the Overture Maps 2026 places inventory using a deterministic two-step classification documented in full in \ref{app:overture_rules}. First, an inventory screen retains records matching seven food-related category groups (street food, convenience stores, grocery markets, cafes and beverages, bakeries and snacks, bars, and restaurants) while filtering out non-retail and unrelated categories such as pet food, kitchen equipment, wholesale distributors, and schools. Across the 9,852 eligible street cells, this screen yields a total indexed food inventory ($T_i$) of 52,340 establishments.
+
+Second, within that retained inventory, we construct an outlet-format proxy ($M_i$) for calorie-dense, ready-to-eat retail by flagging three subclasses: branded quick-service fast-food and beverage chains matched from a curated list of ten major national and international chains (1,245 outlets, or 9.6\% of $M_i$), convenience stores and minimarkets identified by Overture category or six major minimarket chains (2,003 outlets, or 15.4\% of $M_i$), and informal street-food and \textit{warung} vendors identified by the street-food category or Indonesian business-name keywords (9,816 outlets, or 75.6\% of $M_i$), excluding five sit-down restaurant chains whose names contain generic street-food words. Because 78 establishments match both the convenience and street-food rules, taking the logical union counts each business once, producing 12,986 unique outlets in $M_i$ (24.8\% of $T_i$). This classification serves as a standardized retail-format proxy rather than a menu-level nutritional audit, and it groups traditional street-side meal stalls alongside fried-snack vendors and branded chains (Appendix~\ref{app:overture_rules}). Comparing two denominators separates commercial volume from local retail balance (Figure~\ref{fig:schematic}(c)):
+\begin{equation}
+\label{eq:food}
+Y_i = \frac{100 M_i}{L_i},
+\qquad
+R_i = \frac{M_i}{T_i} \quad \text{for } T_i>0.
+\end{equation}
+Here, outlet density ($Y_i$) expresses the number of flagged outlets per 100\,m of street, whereas the relative food swamp ratio (referred to hereafter as the relative outlet share, $R_i$) measures their proportion within all digitally indexed food businesses in the cell. Cells with no indexed outlets enter citywide density averages as zeros, whereas mean relative outlet shares are averaged equally across cells containing at least one indexed food establishment ($T_i>0$).
+
+To assess whether streets provide formal infrastructure for crossing traffic, we use computer-vision point detections published by Mapillary from geotagged street-level imagery collected between 2018 and 2026. Rather than pooling all roadside objects, we filter out streetlights, general vehicular signals, and street furniture, retaining only marked crosswalks, pedestrian warning signs, and dedicated pedestrian signals in the feature count $F_i$. Because volunteer street photography concentrates on main roads and most cells contain zero crossings, we code crossing provision as a binary indicator: $I(F_i>0)$ equals one if at least one retained crossing feature is detected in cell $i$, and zero otherwise. Out of 8,490 street cells with positive Mapillary coverage, 8,433 yield a valid crossing observation (including recorded zeros), while cells without valid coverage are left missing rather than assumed empty. We also record the share of each cell's street length photographed by Mapillary ($C_i$) so our statistical models can account for uneven camera coverage and test sensitivity among better-photographed streets. Figure~\ref{fig:source_examples} illustrates how a Mapillary crossing record and three Overture Maps businesses translate into these cell-level indicators.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\small
+\noindent (a) From street imagery to a crossing indicator\par\smallskip
+\noindent\begin{minipage}[t]{0.43\linewidth}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{Results/Figures/dukuh_atas_crosswalk_example.jpg}
+\end{minipage}\hspace{0.04\linewidth}%
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{0pt}
+\raggedright
+Mapillary uses computer vision to detect street features in geotagged images and publishes geographic point records, which serve as the input to our crossing indicator.\par\medskip
+In this Dukuh Atas example, a detected zebra crossing falls inside a 250\,m grid cell containing one retained crossing feature ($F_i=1$), coding its binary indicator as $I(F_i>0)=1$.
+\end{minipage}
+
+\medskip
+\noindent (b) From Overture Places records to outlet counts\par\smallskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Business name & Places category & Study class & Counted in \\
+\midrule
+FamilyMart & Convenience store & Convenience outlet & $M_i$ and $T_i$ \\
+Bakso Malang Lontar & Restaurant & Street-food vendor & $M_i$ and $T_i$ \\
+Dharma Kitchen & Vegetarian restaurant & Other food outlet & $T_i$ only \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Examples of how crossing features and food outlets enter the analysis. Panel (a) pairs an illustrative photograph of a marked crossing at Dukuh Atas with a separate Mapillary feature record from the area. The photograph is by Fikri RA (2022), reproduced from \protect\href{https://commons.wikimedia.org/wiki/File:North_pedestrian_crossings_at_Dukuh_Atas_transit_park,_2022.jpg}{Wikimedia Commons} under \protect\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}. Panel (b) shows three records from the processed Overture inventory, illustrating how category tags and business names jointly guide classification (so a business tagged broadly as a restaurant is classified as street food via the keyword \textit{bakso}).}
+\label{fig:source_examples}
+\end{figure}
+
+\subsection{Statistical models and corridor comparisons}\label{sec:models}
+
+To separate the roles of street morphology, transit proximity, and residential density, we estimate five linear regression models sharing a common specification. Because many residential cells contain zero flagged outlets, our first two models follow the two-part hurdle logic of \citet{Cragg1971}, distinguishing whether a cell attracts any flagged calorie-dense retail at all from how densely outlets cluster once present. Model 1 estimates the probability of containing at least one flagged outlet using a linear probability model for $I(Y_i>0)$, while Model 2 estimates log outlet density ($\ln Y_i$) strictly among cells with positive density. Model 3 evaluates the relative outlet share ($R_i$) across cells with at least one food outlet of any kind, Model 4 examines the walking detour ratio ($D_i$), and Model 5 uses a linear probability model for crossing detections ($I(F_i>0)$) within the photographed sample. All five models require a valid detour ratio and complete covariates.
+
+Each outcome $W_i$ is modeled as a function of walking distance to transit, arterial street share, and their interaction:
+\begin{equation}
+\label{eq:model}
+W_i = \beta_0 + \beta_1 x_i + \beta_2 a_i + \beta_3 x_i a_i
++ \mathbf{z}_i^\top\boldsymbol{\gamma} + \mu_{m(i)} + \varepsilon_i .
+\end{equation}
+Here, $x_i=\ln(1+d_{N,i})-\overline{\ln(1+d_N)}$ is log walking distance centered at its sample mean, and $a_i=A_i-\overline{A}$ is arterial street share centered at its sample mean (computed over the routed sample for Models 1--4 and the photographed sample for Model 5). Mean-centering makes the baseline estimates directly interpretable for a typical Jakarta street cell: $\beta_1$ captures the distance gradient at average arterial share, $\beta_2$ captures the association with arterial roads at average transit distance, and the interaction $\beta_3$ tests whether the distance gradient flattens or steepens along arterial corridors. The control vector $\mathbf{z}_i$ (with coefficients $\boldsymbol{\gamma}$) includes alley share ($G_i$) and log population density, computed as $\ln(\max(P_i,1))$, plus Mapillary coverage ($C_i$) in Model 5. Municipality (\textit{kota}) fixed effects ($\mu_{m(i)}$) absorb broad district differences, and standard errors ($\varepsilon_i$) are clustered across 262 wards to allow for spatial correlation among neighboring cells. To verify robustness, we test whether Model 3 holds in cells with at least three or five indexed food outlets, whether Model 2 persists when controlling directly for log street length, and whether Model 5 holds when restricted to cells with at least 25\% Mapillary coverage.
+
+Finally, to ground these citywide patterns in recognizable urban settings, we compare three multi-ward transit corridors chosen for their contrasting transport functions and street fabrics against the rest of mainland Jakarta. Menteng--Cikini (Corridor A) pairs formal colonial-era boulevards with a central rail spine; Tebet--Pasar Minggu (Corridor B) traces a dense southern KRL commuter corridor linking residential neighborhoods to the urban core; and Manggarai--Sudirman (Corridor C) encompasses Jakarta's primary intermodal KRL, MRT, LRT, and BRT transfer zone immediately bordered by dense \textit{kampung} settlements. Comparing cells within the same walking-distance bands reveals whether equal nominal proximity to transit translates into similar detours, crossing detections, and food retail environments across different parts of the city.
+
+
+%--------------------
+\section{Results}\label{sec:results}
+
+\subsection{Street morphology and the indexed food environment}
+
+Out of 10,981 cells on the 250\,m grid covering DKI Jakarta, 10,265 satisfy the mainland, land-share, and population criteria, and restricting the frame to cells with mapped streets yields a descriptive sample of 9,852 cells housing an estimated 10,025,151 residents. Figure~\ref{fig:macro_spatial}(a) situates the 2,783 indexed transit nodes and three case-study corridors within this broader street fabric, showing how major transit spines follow arterial commercial corridors while dense residential alleys fill the surrounding blocks. At the administrative ward level, Figure~\ref{fig:macro_spatial}(b) shows that the highest mean concentrations of flagged calorie-dense outlets cluster across central, southern, and inner western Jakarta. Whereas this ward map shows where commercial activity concentrates across the city, our cell-level analysis tests how those concentrations behave across different street types. Within the descriptive sample, 9,784 cells connect to a transit node along the walking network (68 sit on isolated street segments), and 9,625 provide valid detour ratios and complete covariates for the core regression frame. Among the 8,433 photographed cells eligible for the crossing indicator, 8,256 meet the routing and covariate requirements for the crossing model, while the food regressions apply their respective outcome-specific sample conditions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Results/Figures/fig_01_macro_spatial_clean.png}
+\caption{Street morphology and indexed outlet density in mainland Jakarta. Panel (a) maps the 250\,m street morphology classes and the three transit corridor zones, with transit nodes in yellow. Panel (b) maps ward-level means of $Y_i$ by quintile, with transit nodes in cyan.}
+\label{fig:macro_spatial}
+\end{figure}
+
+Across these 9,852 street cells, the Overture Maps inventory captures 52,340 food establishments ($T_i$), of which 12,986 (24.8\%) are flagged under the convenience, quick-service chain, and street-food proxy ($M_i$), led by informal street-food and \textit{warung} vendors (75.6\% of $M_i$). Comparing physical outlet density against retail balance reveals two distinct geographies of this indexed food environment. Across every walking-distance band in Table~\ref{tab:citywide_morphology_decay}, arterial commercial cells pack more flagged outlets per 100\,m of street than dense residential alleys, yet those same outlet types make up a larger share of the indexed food mix inside the alleys. The 400--800\,m band illustrates this contrast clearly: arterial commercial cells average 0.17 flagged outlets per 100\,m of street compared with 0.11 in dense \textit{kampung} alleys, whereas among cells containing any indexed food retail, flagged establishments account for a mean share of 0.32 in dense alleys versus 0.25 along arterial roads (reading down the final two columns of Table~\ref{tab:citywide_morphology_decay}). In the same walking-distance band, photographed infrastructure diverges just as sharply, with crossing or signal features detected in 47.3\% of photographed arterial cells compared with only 12.6\% of photographed dense alley cells.
+
+\input{Results/Tables/tab_01_citywide_morphology_decay.tex}
+
+The adjusted regression models in Table~\ref{tab:econometric_models} confirm that these contrasting retail patterns hold after accounting for walking distance, residential density, and municipality fixed effects (Models 1--3 examine the food environment, while Models 4 and 5 are discussed alongside the walking results in Section~\ref{sec:walking_results}). In Model 1, the probability that a cell contains at least one flagged calorie-dense outlet declines with log walking distance from transit ($\beta=-0.090$ at mean arterial share) and increases with arterial street share ($\beta=+0.448$ at mean log distance), alley share ($\beta=+0.145$), and log population density ($\beta=+0.148$). Shifting to the 5,001 cells where flagged retail is already present, Model 2 shows that conditional outlet density is driven primarily by arterial share ($\beta=+1.082$), paired with a positive distance-arterial interaction ($\beta=+0.449$). Both estimates retain their signs when log street length is added as a control. In practical urban terms, flagged convenience, quick-service, and street-food outlets appear across both arterial corridors and dense residential alleys, but high-volume clustering persists continuously along arterial boulevards regardless of station proximity, whereas off-arterial retail concentrates closer to transit nodes and tapers off with distance.
+
+\input{Results/Tables/tab_02_econometric_models.tex}
+
+Model 3 turns from commercial volume to retail balance across the 7,486 cells with any indexed food establishment. Consistent with the descriptive gradient in Table~\ref{tab:citywide_morphology_decay}, alley share is positively associated with the relative outlet share ($\beta=+0.125$), and that relationship holds when the sample is restricted to cells with at least three or five indexed food outlets. Because the model accounts for a small share of overall cell-level variance ($R^2=0.026$), this estimate captures a systematic citywide average across street fabrics rather than a precise predictor of the retail mix on any single block.
+
+\subsection{Walking detours, reachability, and crossing detections}\label{sec:walking_results}
+
+Comparing our three case-study corridors shows why station proximity, route directness, crossing infrastructure, and food retail must be evaluated together. In Figure~\ref{fig:corridor_zooms}, all three panels are drawn at the same geographic scale (250\,m grid cells with 1\,km scale bars) and share a common color scale, allowing both catchment geometry and outlet density to be compared directly across corridors and beyond the cyan 800\,m walking outlines. Reading across Table~\ref{tab:corridor_archetypes}, within the closest 400\,m band, Corridor B (Tebet--Pasar Minggu) imposes the sharpest walking detours at a median ratio of 1.89, compared with 1.64 in Corridor A (Menteng--Cikini), 1.50 in Corridor C (Manggarai--Sudirman), and 1.45 across the rest of mainland Jakarta. Moving outward to the 400--800\,m band, Corridor C stands out by pairing a median detour ratio of 1.81 with the highest mean outlet density of any corridor zone at 0.28 flagged outlets per 100\,m of street. Within that same 400--800\,m walking band, detected crossing or signal features appear in 56.5\% of photographed cells in Corridor A, compared with 37.0\% in Corridor C and just 25.0\% in Corridor B. Even at identical walking distances from transit, each corridor exposes pedestrians to a distinct combination of route friction, crossing provision, and commercial density.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{Results/Figures/fig_02_corridor_zoom_maps.png}
+\caption{Outlet density and network reachability at 250\,m resolution in (a) Menteng--Cikini, (b) Tebet--Pasar Minggu, and (c) Manggarai--Sudirman. All three panels are drawn at the same geographic scale (1\,km scale bars) and share one color scale from zero to the pooled 99th percentile of $Y_i$ across the three corridors, with the upper end representing values above that percentile. Green triangles mark transit nodes, and cyan outlines enclose corridor cells within 800\,m of transit along the walking network.}
+\label{fig:corridor_zooms}
+\end{figure}
+
+\input{Results/Tables/tab_03_corridor_archetypes.tex}
+
+Accounting for actual street paths also reverses how the corridors rank on 800\,m transit coverage. Measured by straight-line radius, Corridor C appears to have the strongest coverage at 75.7\% of its population, ahead of Corridor A at 71.8\%. Once routed along the walking network, however, Corridor C's reachable population drops to 40.8\%, falling behind Corridor A's 49.2\%; the corresponding straight-line and network shares are 56.7\% and 29.4\% in Corridor B, and 50.4\% and 27.5\% across the rest of mainland Jakarta. Figure~\ref{fig:multivariate_clean} places these corridor contrasts into citywide context. Panel (a) shows that walking detours vary considerably around each median across street types and distance bands, with interquartile boxes frequently crossing the 1.5 reference line inside the primary station feeder zones. Panel (b) tracks corridor outlet density across the same distance bands, illustrating how commercial concentration peaks immediately next to stations in Corridor A but shifts outward into the 400--800\,m band in Corridor C.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{Results/Figures/fig_03_multivariate_clean.png}
+\caption{Walking detour and outlet density by network distance. Panel (a) shows detour-ratio distributions by street morphology and distance band, with a dashed reference line at $D_i=1.5$. Panel (b) shows the mean of $Y_i$ by band for each corridor.}
+\label{fig:multivariate_clean}
+\end{figure}
+
+At the city scale, this gap between map proximity and real walking reachability proves remarkably stable across grid resolutions. On the main 250\,m grid, 51.4\% of Jakarta's residents live within 800\,m of a transit node in a straight line, yet only 28.1\% can walk there within 800\,m, reflecting a citywide median detour ratio of 1.46 (interquartile range of 0.39). As Table~\ref{tab:maup_diagnostics} demonstrates, changing grid resolution barely moves those accessibility figures: straight-line and network population shares stand at 51.8\% and 27.8\% on the 100\,m grid and 51.1\% and 29.0\% on the 500\,m grid, with a median detour ratio of 1.45 at both scales. By contrast, the share of cells containing no flagged calorie-dense outlets responds strongly to cell size, falling from 83.9\% at 100\,m to 47.8\% at 250\,m and 17.2\% at 500\,m. Comparing across scales therefore separates a persistent structural walking deficit from a purely mechanical aggregation effect in outlet presence.
+
+\input{Results/Tables/tab_04_maup_diagnostics.tex}
+
+Figure~\ref{fig:accessibility_kampung} extends this citywide comparison across continuous distance thresholds and neighborhood street fabrics. Panel (a) shows that the shortfall between straight-line and network population reachability is not confined to an 800\,m cutoff, persisting across walking thresholds up to 3,000\,m. Panel (b) links street morphology directly to both crossing detections and food retail across quintiles of \textit{kampung} alley share. Moving from the lowest to the highest alley-share quintile, the mean relative share of flagged calorie-dense outlets climbs from 0.216 to 0.331 while the proportion of photographed cells with a detected crossing or signal drops from 0.273 to 0.172, alongside relatively modest mean outlet densities per 100\,m of street. Read together, these gradients show that neighborhoods dominated by narrow residential alleys combine a more skewed indexed food mix with fewer detected crossing facilities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{Results/Figures/fig_04_accessibility_and_kampung_gradient.png}
+\caption{Population reachability and street-level indicators on the 250\,m grid. Panel (a) compares cumulative reachability using straight-line and network distances. Panel (b) shows mean $Y_i$ in outlets per 100\,m of street, mean $R_i$ among cells with indexed food outlets, and the proportion with $I(F_i>0)$ among photographed cells, by alley-share quintile.}
+\label{fig:accessibility_kampung}
+\end{figure}
+
+Citywide street-level detections underscore how rarely formal crossing infrastructure appears even close to public transit. After excluding 105,796 streetlight detections from the populated street sample, the Mapillary inventory retains 6,358 marked crosswalks, pedestrian signs, and pedestrian signals, yielding at least one detection in 2,236 of the 8,433 photographed cells (26.5\%). Even within a 400\,m walk of a transit node, 54.0\% of photographed cells record no crossing or signal detection. Models 4 and 5 in Table~\ref{tab:econometric_models} quantify these spatial patterns across the city. In Model 4, walking detours show a negative conditional association with log walking distance at mean arterial share ($\beta=-0.135$, $R^2=0.025$); because network distance enters both the predictor and the numerator of $D_i$, this estimate should be read strictly as a descriptive conditional association rather than a causal distance effect. In Model 5, crossing detections are strongly concentrated along arterial roads ($\beta=+0.497$ at mean log distance) and less likely in dense alleys ($\beta=-0.065$), patterns that persist when the sample is restricted to cells with higher imagery coverage, while the positive coverage coefficient ($\beta=+0.110$) highlights how photographic completeness shapes what street-view audits can observe.
+\section{Discussion}\label{sec:discussion}
+
+Evaluating street morphology alongside dual retail metrics changes how the food environment surrounding Jakarta's transit network is understood. Along wide arterial corridors, high outlet density reflects the commercial clustering of quick-service chains, convenience stores, and street-food stalls along busy thoroughfares. Inside dense residential alleys, those same flagged retail formats appear less frequently per 100\,m of street yet make up a substantially larger share of the local indexed food mix, a pattern shaped heavily by informal street-food and \textit{warung} vendors (which account for 75.6\% of flagged outlets). This divergence extends the station-area audit of \citet{Rocha2026} by linking food-retail composition directly to street type and walking-network distance, while sharpening how relative food swamp ratios \citep{CookseyStowers2017} should be interpreted in Southeast Asian cities. Because outlet density and relative share rely on different denominators, the two indicators answer distinct planning questions: even though the positive association between alley share and relative outlet share holds under stricter minimum inventory cutoffs, the modest explanatory power of Model 3 ($R^2 = 0.026$) indicates a systematic citywide average rather than a block-level predictor, reflecting fine-grained variation in local land use and digital listing density.
+
+For pedestrian accessibility, placing network routing and street-level detections on the same grid separates three conditions that simple radius maps routinely conflate: living near a station, having a direct walk to it, and encountering formal crossing infrastructure along the way. The ranking reversal between Menteng--Cikini (Corridor A) and Manggarai--Sudirman (Corridor C) demonstrates how much can be missed by circular buffers alone: Corridor C leads on straight-line 800\,m proximity (75.7\% versus 71.8\%), yet falls behind Corridor A once routed along the street network (40.8\% versus 49.2\%). This gap echoes the finding by \citet{Hidayati2020} that the limited entry points linking Jakarta's internal lanes to surrounding arterials strongly govern realized pedestrian reach. Even within the same walking-distance band, Mapillary detections expose sharp disparities in crossing provision across corridors and street types. Consistent with street-imagery research \citep{Koo2022,Quinn2019}, pairing graph-based circuity with filtered feature detections allows analysts to pinpoint where walking approaches become circuitous and where crossing infrastructure appears scarce. While the citywide reachability gap remains stable across the 100\,m, 250\,m, and 500\,m grids, corridor-level disparities still reflect local block geometry and uneven imagery coverage.
+
+\subsection{Implications for station-area planning}
+
+Recent evidence by \citet{Widita2025} links station-area built-environment characteristics directly to commuter rail ridership in Greater Jakarta. Our findings show how municipal and transit agencies can operationalize station-area audits to target last-mile pedestrian improvements more precisely. In intermodal transfer hubs such as Manggarai--Sudirman, where high straight-line proximity masks steep losses in actual walking reachability, field inspections should prioritize pedestrian permeability across commercial superblocks, rail rights-of-way, and canal barriers that sever nearby neighborhoods from station entrances. In residential commuter spines such as Tebet--Pasar Minggu, where median walking detours peak within 400\,m of stops and crossing detections drop sharply in the 400--800\,m feeder band, planning audits face two distinct priorities: improving feeder-street connections near stations and verifying crosswalk and pedestrian-signal needs in person along approach roads. A practical municipal workflow can therefore use walking-network catchments to screen for severed feeder corridors, followed by targeted street-level and on-site inspections to sequence sidewalk and crossing retrofits.
+
+The dual retail results similarly offer two complementary signals for station-area planning. High outlet density along arterial approaches identifies busy commercial frontages where high volumes of quick-service, convenience, and street-food retail concentrate along daily transit paths, whereas elevated relative outlet shares in dense alleys flag residential interiors where the digitally visible food mix is comparatively narrow. Before either metric guides local vending policies or station-area commercial design, however, municipal planners should pair digital place inventories with ground-truth checks of traditional and mobile street vendors to confirm how completely online listings represent everyday food options on the street.
+
+\subsection{Measurement limits and reproducibility}\label{sec:limits}
+
+Several measurement boundaries qualify these findings. First, our food-environment indicators capture the digitally visible segment of Jakarta's retail landscape. Overture Maps undercounts unindexed traditional \textit{warung} and mobile \textit{kaki lima}, and because omitted vendors can affect both the numerator and the denominator in Equation~\eqref{eq:food}, the net direction of undercounting on the relative outlet share is uncertain. Moreover, our flagged proxy groups ten branded quick-service chains and convenience stores alongside informal street-food and \textit{warung} keywords that span everyday meal stalls as well as fried-snack vendors; category tags and business names therefore describe retail formats rather than menu-level nutritional quality \citep{Atanasova2022impact}. Accordingly, all spatial food indicators measure potential exposure around transit catchments rather than realized dietary intake, which depends on individual routes, travel schedules, prices, and store choices \citep{Zenk2011,Poom2021}. Street-level imagery carries a parallel observability limit. Because volunteer Mapillary photography covers arterial boulevards more extensively than narrow residential alleys, we restrict the crossing analysis to photographed cells, control for street coverage share, and verify stability in a 25\% minimum-coverage check; even so, detections remain sensitive to camera angle, image quality, and route selection, and filtered crossing counts do not measure physical sidewalk width, surface continuity, or shade.
+
+Second, our accessibility metrics depend on how trip origins, destinations, and temporal layers are represented. Snapping grid centroids to perimeter roads inside large commercial superblocks can lengthen measured paths, and because straight-line and network distances can select different nearest transit nodes, the detour ratio ($D_i$) reflects both route circuity and destination shifts. Together with the low cell-level explanatory power of Model 4 ($R^2 = 0.025$), these geometric effects caution against overinterpreting single cells even though citywide reachability gaps remain stable across grid scales. In addition, the spatial pipeline integrates layers collected across different periods, combining 2019 BPS ward counts, 2025 WorldPop weights, 2018--2026 Mapillary records, and 2026 Overture Maps points of interest. 
+
+\section{Conclusion}\label{sec:conclusion}
+
+This study integrates pedestrian network routing, filtered street-level crossing detections, and digitally indexed food outlets onto a common multi-scale grid to examine how street morphology shapes transit catchments across mainland Jakarta. Across the city, arterial commercial corridors host higher densities of flagged quick-service, convenience, and street-food outlets per 100\,m of street, whereas those outlet types represent a larger relative share of the indexed food mix inside dense \textit{kampung} alleys. At the same time, circuitous street layouts leave only 28.1\% of residents within an 800\,m walk of a transit node compared with 51.4\% within an 800\,m straight-line radius, a shortfall that holds consistently across 100\,m, 250\,m, and 500\,m grids. Corridor comparisons confirm why these dimensions must be assessed together: a major transfer corridor can lead on straight-line proximity yet trail on network reachability, and neighborhoods at identical walking distances from transit can differ sharply in detected crossing provision and commercial concentration.
+
+For transit-oriented planning in Jakarta and comparable rapidly motorizing megacities, these findings point to a straightforward diagnostic sequence: use network catchments to locate severed feeder streets around stations, pair those maps with street-level and on-site crossing audits, and evaluate both retail density and relative outlet mix rather than relying on circular buffers or single counts. Future research can build on this spatial baseline by combining multi-scale network audits with individual GPS tracking and purchase diaries to bridge potential and realized exposure, applying semantic street-view segmentation to measure sidewalk width, obstructions, and shade cover \citep{Hamim2023}, and conducting field inventories of unindexed street vendors to evaluate how informal food markets reshape everyday station-area foodscapes.
+
+
+\clearpage
+\appendix
+\section{Overture Maps food outlet classification rules}\label{app:overture_rules}
+
+Table~\ref{tab:overture_rules} documents the two-stage rules applied to the Overture Maps 2026 places release. In Stage 1 (inventory screening), available category and taxonomy fields (primary category, alternate categories, basic category, and taxonomy hierarchy) are lowercased and screened against seven food-retail groups. A record is retained if at least one food-group term matches outside the exclusion list and its primary category is not excluded. Each retained record is assigned a single food group by checking the primary category, alternate categories in stored order, and taxonomy hierarchy in reverse order, applying the group priority order listed in Table~\ref{tab:overture_rules} (retained records with no specific group match are labeled other food). Across the 9,852 eligible mainland Jakarta street cells, Stage 1 retains 52,340 food establishments ($T_i$).
+
+In Stage 2 (subclass flagging), primary business names are lowercased and whitespace-normalized, and three subclass indicators are assigned using the category and exact word-boundary keyword rules in Table~\ref{tab:overture_rules}. Name-based exclusions clear only the informal-vendor flag; excluded establishments remain in $T_i$. Because 78 convenience-category outlets also carry a street-food keyword in their business name without matching a chain exclusion, subclass counts overlap slightly; the combined numerator ($M_i = 12,986$) takes the logical union so that every establishment is counted once. 
+
+\begin{table}[htbp]
+\centering
+\caption{Overture Maps food inventory screen and subclass classification rules across the 9,852 populated street cells.}
+\label{tab:overture_rules}
+\small
+\begin{tabular}{@{}p{0.26\linewidth}p{0.71\linewidth}@{}}
+\toprule
+Stage or study class (outlets) & Matching categories, keywords, and exclusion rules \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Stage 1: Food inventory screen and group assignment priority}} \\
+All indexed food, $T_i$ (52,340) & Passes food-category screen, escapes primary-category exclusion, and falls within an eligible Jakarta street cell. \\
+1. Street food & Category terms: street vendor, food stand, food truck, hawker, kiosk, warung, food court. \\
+2. Convenience store & Category terms: convenience store, minimarket, mini market. \\
+3. Grocery market & Category terms: grocery, supermarket, hypermarket, farmers market, wet market, public market, fruit, vegetable, butcher, meat shop, seafood market, fish market, health food store, organic, deli, delicatessen, food store. \\
+4. Cafe and beverage & Category terms: cafe, coffee, tea room, teahouse, tea house, bubble tea, juice, smoothie, beverage, kopitiam. \\
+5. Bakery and snack & Category terms: bakery, bakeries, pastry, cake, donut, doughnut, dessert, ice cream, gelato, frozen yogurt, snack, candy, chocolate, confectioner, patisserie. \\
+6. Bar and alcohol & Category terms: bar, pub, brewery, winery, liquor, beer, wine, spirits, alcoholic, nightclub, lounge. \\
+7. Restaurant & Category terms: restaurant, diner, bistro, eatery, buffet, canteen, noodle, bar and grill, steakhouse, pizza, burger, sushi, ramen, barbecue, bbq, chicken, seafood, fast food, food. \\
+Category exclusions & Excluded terms: pet food, pet store, food bank, food safety, food consultant, equipment, machinery, packaging, cosmetic, tobacco, cannabis, vape, kitchen supply, restaurant supply, food delivery service, catering equipment, school, university, college, distributor, supplier, wholesale, exporter, B2B, vitamin, supplement. \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Stage 2: Outlet subclass flags on retained inventory}} \\
+Branded fast-food and quick-service chains\newline $M_i$, $T_i$ (1,245; 9.6\% of $M_i$) & Business-name match only: Starbucks, McDonald's, KFC, Burger King, Pizza Hut, HokBen, Solaria, Chatime, J.CO, BreadTalk. \\
+Convenience stores and minimarkets\newline $M_i$, $T_i$ (2,003; 15.4\% of $M_i$) & Assigned to convenience store group, or business-name match: Indomaret, Alfamart, Alfamidi, Circle K, FamilyMart, Lawson. \\
+Informal street-food and \textit{warung} vendors\newline $M_i$, $T_i$ (9,816; 75.6\% of $M_i$) & Assigned to street food group, or business-name match: \textit{warung}, \textit{warteg}, \textit{wrg}, \textit{wr}, \textit{warkop}, \textit{warmindo}, \textit{kaki lima}, \textit{pkl}, \textit{gerobak}, \textit{gorengan}, \textit{pecel lele}, \textit{pecel ayam}, \textit{nasgor}, \textit{nasi goreng}, \textit{martabak}, \textit{bakso}, \textit{baso}, \textit{mie ayam}, \textit{mi ayam}, \textit{soto}, \textit{seblak}, \textit{cilok}, \textit{cimol}, \textit{siomay}, \textit{batagor}, \textit{ketoprak}, \textit{bubur ayam}, \textit{ayam geprek}, \textit{es teh}. Flag cleared if name matches the fast-food or convenience lists above, or sit-down exclusions: Warung Pasta, Warung Tekko, Warung Leko, Bakso Boedjangan, Lapangan Tembak. \\
+Combined flagged retail\newline $M_i$, $T_i$ (12,986; 24.8\% of $T_i$) & Logical union of the three subclass flags above (each outlet counted once, including 78 overlapping convenience and informal-vendor records). \\
+Other indexed food\newline $T_i$ only (39,354; 75.2\% of $T_i$) & Retained in Stage 1 with all three Stage 2 subclass flags set to false. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\bibliographystyle{oega}
+\bibliography{references_quant}
+
+\end{document}

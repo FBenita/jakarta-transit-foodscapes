@@ -1,0 +1,32 @@
+\begin{table}[htpb]
+\centering
+\caption{Walking detours, crossing detections, and flagged food outlets by street type and walking distance to transit (250\,m grid, $n = 9,784$ routed street cells).}
+\label{tab:citywide_morphology_decay}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+Street Type & Walking Distance & Grid & Population & Median & Detour & Crossing & Mean Outlet & Relative \\
+ & to Nearest Node & Cells & Share & Detour & Ratio & Detections & Density & Outlet Share \\
+ & Band & ($n$) & (\%) & Ratio & IQR & (\%) & (per 100\,m) & ($M_i/T_i$) \\
+\midrule
+Arterial commercial core & $\le 400$\,m & 415 & 3.9 & 1.45 & 0.59 & 54.2 & 0.16 & 0.26 \\
+ & 400--800\,m & 662 & 6.1 & 1.49 & 0.55 & 47.3 & 0.17 & 0.25 \\
+ & 800--1,500\,m & 725 & 7.0 & 1.47 & 0.44 & 43.1 & 0.16 & 0.28 \\
+ & $> 1,500$\,m & 1,008 & 7.2 & 1.36 & 0.29 & 34.3 & 0.13 & 0.27 \\
+\addlinespace
+Dense \textit{kampung} alley & $\le 400$\,m & 41 & 0.7 & 1.54 & 0.42 & 15.8 & 0.12 & 0.39 \\
+ & 400--800\,m & 266 & 4.9 & 1.53 & 0.40 & 12.6 & 0.11 & 0.32 \\
+ & 800--1,500\,m & 458 & 7.8 & 1.50 & 0.39 & 15.6 & 0.09 & 0.33 \\
+ & $> 1,500$\,m & 615 & 6.8 & 1.40 & 0.28 & 15.1 & 0.05 & 0.35 \\
+\addlinespace
+Mixed residential street & $\le 400$\,m & 196 & 2.2 & 1.48 & 0.51 & 34.0 & 0.12 & 0.28 \\
+ & 400--800\,m & 831 & 10.2 & 1.58 & 0.57 & 24.4 & 0.14 & 0.27 \\
+ & 800--1,500\,m & 1,569 & 18.2 & 1.53 & 0.48 & 21.5 & 0.09 & 0.28 \\
+ & $> 1,500$\,m & 2,998 & 24.8 & 1.42 & 0.32 & 15.3 & 0.05 & 0.27 \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Note: Population shares are out of all 9,852 eligible street cells (68 isolated cells lack a walking route). Crossing detections are percentages} \\
+\multicolumn{9}{l}{\footnotesize of photographed cells, relative outlet share is averaged over cells with any indexed food outlet ($T_i>0$), and detour figures use cells with a} \\
+\multicolumn{9}{l}{\footnotesize defined detour ratio. Street types follow Section~\ref{sec:grid}: arterial core ($A_i\ge 0.25$), dense \textit{kampung} alley ($A_i<0.25$ and $G_i\ge 0.50$), and mixed.} \\
+\end{tabular}
+\end{adjustbox}
+\end{table}
