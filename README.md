@@ -1,12 +1,12 @@
 # Street morphology, digital foodscapes, and pedestrian access to transit in Jakarta
 
-Reproduction materials for the manuscript by Francisco Benita and Rafael Martínez.
+Reproduction materials for the manuscript **Street morphology, digital foodscapes, and pedestrian access to transit in Jakarta**
 
 ## Repository contents
 
 | Path | Contents |
 | --- | --- |
-| Results/Figures and Results/Tables | Figure and table files used by the revised manuscript |
+| Results/Figures and Results/Tables | Figure and table files |
 | Code/08_corridor_econometrics_and_assets.py | Main analysis and figure/table exporter |
 | data/processed | The three grid GeoParquets and transit-node GeoParquet consumed by the exporter |
 | scripts/04–06 | Upstream extraction, food reclassification, and grid aggregation source for interpreting the processed inputs |
